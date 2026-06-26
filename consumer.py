@@ -3,11 +3,11 @@ import json
 
 consumer = KafkaConsumer(
     'demo-topic',
-    bootstrap_servers=[
-        'localhost:19092',
-        'localhost:29092',
-        'localhost:39092'
-    ],
+    # One HAProxy bootstrap endpoint. Kafka metadata supplies broker endpoints.
+    bootstrap_servers=['localhost:19092'],
+    security_protocol='SSL',
+    ssl_cafile='certs/ca/ca.crt',
+    ssl_check_hostname=True,
     auto_offset_reset='earliest',
     enable_auto_commit=True,
     group_id='demo-group',

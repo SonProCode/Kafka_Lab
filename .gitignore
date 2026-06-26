@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+
+# Generated private keys, signed certificates and Java key stores.
+certs/ca/*
+certs/kafka/*
+!certs/ca/.gitkeep
+!certs/kafka/.gitkeep
